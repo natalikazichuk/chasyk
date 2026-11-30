@@ -120,6 +120,38 @@ input,select{font:inherit;color:inherit}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;padding:4px 0 10px}
 .tabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
 .tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+/* мотиватор */
+.mot{width:100%;max-width:560px;margin:0 auto;text-align:left}
+.mot-week{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 10px}
+.mot-week b{font-size:17px}
+.mot-grid{border-radius:16px;border:2px solid var(--line);background:var(--card);overflow:hidden}
+.mg-row{display:grid;grid-template-columns:minmax(80px,1fr) repeat(7,minmax(24px,38px)) minmax(22px,34px);gap:2px;align-items:center;padding:1px 3px}
+.mg-row>span:first-child{padding-right:3px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.mg-head{font-size:13px;font-weight:800;color:var(--muted);text-align:center;padding-top:6px}
+.mg-head span.today{color:var(--accent)}
+.mg-group{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--gc);color:#fff;font-weight:800;font-size:15px;padding:6px 10px;margin-top:6px}
+.mg-group em{font-style:normal;font-size:13px;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.mi{font-size:13px;line-height:1.15}
+.mc{height:30px;min-width:0;border-radius:8px;border:1.5px solid var(--line);background:transparent;font-size:18px;font-weight:900;color:#fff;padding:0}
+.mc.today{border-color:var(--accent);border-width:2px}
+.mc.on{background:var(--green);border-color:var(--green)}
+.mc:disabled{opacity:.55}
+.mt{text-align:center;font-weight:800;font-size:14px;color:var(--muted)}
+.mot-sum{margin-top:12px}
+.mot-sum .row{justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);flex-wrap:nowrap}
+.mot-sum .row:last-child{border-bottom:0}
+.mot-sum b{font-size:18px}
+.spend{display:flex;align-items:center;gap:8px}
+.spend button{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:22px;font-weight:900;color:var(--ink)}
+.mot-goals label{display:block;margin-top:8px}
+.mot-btn{width:100%;max-width:420px;margin-top:14px;font-size:18px;padding:14px;border-radius:18px}
+.mot-edit .card{border-left:6px solid var(--gc)}
+.mot-edit .item-row{display:flex;gap:6px;margin-top:6px}
+.mot-edit .item-row input{flex:1}
+.mot-edit .g-top{display:grid;grid-template-columns:60px 1fr;gap:8px;align-items:end}
+.mot-edit .g-top label:last-child{grid-column:1/-1}
+.mot-edit .g-top input[type=number]{max-width:110px}
+.parent-hint{font-size:13px;color:var(--muted);margin-top:16px;opacity:.8}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .r-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .r-head b{font-size:17px}
@@ -196,6 +228,21 @@ const DICT = {
     forAdults: 'Для дорослих', answer: 'Відповідь', cancel: 'Скасувати', enter: 'Увійти',
     parentMode: 'Режим дорослого', toChild: 'До дитини →',
     tabRoutines: 'Розпорядки', tabStats: 'Підсумки', tabReward: 'Нагорода', tabSettings: 'Налаштування',
+    tabMot: 'Тиждень', motTitle: 'Мій тиждень', motBtn: '📋 Мій тиждень', ptsN: { one: 'бал', few: 'бали', many: 'балів', other: 'бала' },
+    earned: 'За тиждень набрано', fromLast: 'З минулих тижнів', spentL: 'Витрачено', carry: 'Переходить на наступний тиждень',
+    saveFor: 'На цьому тижні коплю на', longGoal: 'Моя довгострокова ціль', editGroups: '✏️ Змінити групи і справи', editDone: '✓ Готово',
+    addItem: '+ Справа', addGroup: '+ Нова група', groupName: 'Назва групи', ptsLabel: 'Балів за справу', iconLabel: 'Значок', delGroup: 'Видалити групу',
+    newItem: 'Нова справа', newGroup: 'Нова група', motHint: 'Відмічай, що зробив сьогодні, — бали накопичуються', motHintP: 'Натисніть клітинку, щоб поставити або зняти ✓',
+    close: '← Назад', resetTpl: 'Повернути шаблон', resetTplQ: 'Повернути групи й справи з шаблону? Бали, вже набрані, збережуться.', delGroupQ: 'Видалити групу «{name}»?',
+    parentHint: 'Дорослим: утримайте ⚙️ 3 секунди, щоб змінити розпорядки й мотиватор',
+    'mg.morning': 'Ранкові процедури', 'mg.school': 'Школа', 'mg.extra': 'Додаткові заняття', 'mg.room': 'Чиста кімната', 'mg.chores': 'Домашні справи', 'mg.evening': 'Вечірні процедури',
+    'mi.wash': 'Умитися', 'mi.teeth': 'Почистити зуби', 'mi.comb': 'Причесатися', 'mi.dress': 'Одягнутися', 'mi.grade': 'Гарна оцінка', 'mi.bag': 'Зібрати портфель на завтра',
+    'mi.homework': 'Зробити домашнє завдання', 'mi.read': 'Почитати книжку', 'mi.club': 'Гурток або секція', 'mi.bed': 'Застелити ліжко', 'mi.toys': 'Прибрати іграшки',
+    'mi.wardrobe': 'Лад у шафі', 'mi.desk': 'Лад на своєму столі', 'mi.table': 'Допомогти накрити на стіл', 'mi.dishes': 'Помити посуд за собою', 'mi.vacuum': 'Пропилососити',
+    'mi.things': 'Зібрати свої речі по дому', 'mi.fold': 'Скласти речі', 'mi.clothes': 'Приготувати одяг на завтра',
+    't.room': 'Чиста кімната', 't.chores': 'Домашні справи', 't.study': 'Уроки',
+    'k.makebed': 'Застелити ліжко', 'k.wardrobe': 'Лад у шафі', 'k.desk': 'Лад на столі', 'k.table': 'Накрити на стіл', 'k.dishes': 'Помити посуд за собою',
+    'k.vacuum': 'Пропилососити', 'k.things': 'Зібрати свої речі', 'k.bag2': 'Зібрати портфель на завтра', 'k.read': 'Почитати книжку',
     everyDay: 'щодня', weekdays: 'будні', weekend: 'вихідні', noDays: 'дні не вибрано',
     tasksN: { one: 'справа', few: 'справи', many: 'справ', other: 'справи' },
     edit: 'Змінити', noRoutines: 'Поки немає розпорядків. Додайте свій або візьміть шаблон.',
@@ -244,6 +291,21 @@ const DICT = {
     forAdults: 'For grown-ups', answer: 'Answer', cancel: 'Cancel', enter: 'Enter',
     parentMode: 'Grown-up mode', toChild: 'Back to child →',
     tabRoutines: 'Routines', tabStats: 'Summary', tabReward: 'Reward', tabSettings: 'Settings',
+    tabMot: 'Week', motTitle: 'My week', motBtn: '📋 My week', ptsN: { one: 'point', other: 'points' },
+    earned: 'Earned this week', fromLast: 'From earlier weeks', spentL: 'Spent', carry: 'Carries over to next week',
+    saveFor: 'This week I’m saving for', longGoal: 'My long-term goal', editGroups: '✏️ Edit groups and tasks', editDone: '✓ Done',
+    addItem: '+ Task', addGroup: '+ New group', groupName: 'Group name', ptsLabel: 'Points per task', iconLabel: 'Icon', delGroup: 'Delete group',
+    newItem: 'New task', newGroup: 'New group', motHint: 'Tick what you did today — points add up', motHintP: 'Tap a cell to add or remove ✓',
+    close: '← Back', resetTpl: 'Restore template', resetTplQ: 'Restore groups and tasks from the template? Points already earned stay.', delGroupQ: 'Delete group “{name}”?',
+    parentHint: 'Grown-ups: hold ⚙️ for 3 seconds to edit routines and the motivator',
+    'mg.morning': 'Morning routine', 'mg.school': 'School', 'mg.extra': 'Extra activities', 'mg.room': 'Clean room', 'mg.chores': 'Chores', 'mg.evening': 'Evening routine',
+    'mi.wash': 'Wash face', 'mi.teeth': 'Brush teeth', 'mi.comb': 'Comb hair', 'mi.dress': 'Get dressed', 'mi.grade': 'Good grade', 'mi.bag': 'Pack school bag for tomorrow',
+    'mi.homework': 'Do homework', 'mi.read': 'Read a book', 'mi.club': 'Club or sports', 'mi.bed': 'Make the bed', 'mi.toys': 'Put away toys',
+    'mi.wardrobe': 'Tidy the wardrobe', 'mi.desk': 'Tidy my desk', 'mi.table': 'Help set the table', 'mi.dishes': 'Wash my own dishes', 'mi.vacuum': 'Vacuum',
+    'mi.things': 'Collect my things around the house', 'mi.fold': 'Fold my clothes', 'mi.clothes': 'Lay out clothes for tomorrow',
+    't.room': 'Clean room', 't.chores': 'Chores', 't.study': 'Homework time',
+    'k.makebed': 'Make the bed', 'k.wardrobe': 'Tidy the wardrobe', 'k.desk': 'Tidy the desk', 'k.table': 'Set the table', 'k.dishes': 'Wash my dishes',
+    'k.vacuum': 'Vacuum', 'k.things': 'Collect my things', 'k.bag2': 'Pack school bag for tomorrow', 'k.read': 'Read a book',
     everyDay: 'every day', weekdays: 'weekdays', weekend: 'weekends', noDays: 'no days selected',
     tasksN: { one: 'task', other: 'tasks' },
     edit: 'Edit', noRoutines: 'No routines yet. Add your own or use a template.',
@@ -292,6 +354,21 @@ const DICT = {
     forAdults: 'Для взрослых', answer: 'Ответ', cancel: 'Отмена', enter: 'Войти',
     parentMode: 'Режим взрослого', toChild: 'К ребёнку →',
     tabRoutines: 'Распорядки', tabStats: 'Итоги', tabReward: 'Награда', tabSettings: 'Настройки',
+    tabMot: 'Неделя', motTitle: 'Моя неделя', motBtn: '📋 Моя неделя', ptsN: { one: 'балл', few: 'балла', many: 'баллов', other: 'балла' },
+    earned: 'За неделю набрано', fromLast: 'С прошлых недель', spentL: 'Потрачено', carry: 'Переходит на следующую неделю',
+    saveFor: 'На этой неделе коплю на', longGoal: 'Моя долгосрочная цель', editGroups: '✏️ Изменить группы и дела', editDone: '✓ Готово',
+    addItem: '+ Дело', addGroup: '+ Новая группа', groupName: 'Название группы', ptsLabel: 'Баллов за дело', iconLabel: 'Значок', delGroup: 'Удалить группу',
+    newItem: 'Новое дело', newGroup: 'Новая группа', motHint: 'Отмечай, что сделал сегодня, — баллы копятся', motHintP: 'Нажмите клетку, чтобы поставить или снять ✓',
+    close: '← Назад', resetTpl: 'Вернуть шаблон', resetTplQ: 'Вернуть группы и дела из шаблона? Уже набранные баллы сохранятся.', delGroupQ: 'Удалить группу «{name}»?',
+    parentHint: 'Взрослым: удерживайте ⚙️ 3 секунды, чтобы изменить распорядки и мотиватор',
+    'mg.morning': 'Утренние процедуры', 'mg.school': 'Школа', 'mg.extra': 'Дополнительные занятия', 'mg.room': 'Чистая комната', 'mg.chores': 'Домашние дела', 'mg.evening': 'Вечерние процедуры',
+    'mi.wash': 'Умыться', 'mi.teeth': 'Почистить зубы', 'mi.comb': 'Причесаться', 'mi.dress': 'Одеться', 'mi.grade': 'Хорошая оценка', 'mi.bag': 'Собрать портфель на завтра',
+    'mi.homework': 'Сделать домашнее задание', 'mi.read': 'Почитать книгу', 'mi.club': 'Кружок или секция', 'mi.bed': 'Заправить постель', 'mi.toys': 'Убрать игрушки',
+    'mi.wardrobe': 'Порядок в шкафу', 'mi.desk': 'Порядок на своём столе', 'mi.table': 'Помочь накрыть на стол', 'mi.dishes': 'Помыть посуду за собой', 'mi.vacuum': 'Пропылесосить',
+    'mi.things': 'Собрать свои вещи по дому', 'mi.fold': 'Сложить вещи', 'mi.clothes': 'Приготовить одежду на завтра',
+    't.room': 'Чистая комната', 't.chores': 'Домашние дела', 't.study': 'Уроки',
+    'k.makebed': 'Заправить постель', 'k.wardrobe': 'Порядок в шкафу', 'k.desk': 'Порядок на столе', 'k.table': 'Накрыть на стол', 'k.dishes': 'Помыть посуду за собой',
+    'k.vacuum': 'Пропылесосить', 'k.things': 'Собрать свои вещи', 'k.bag2': 'Собрать портфель на завтра', 'k.read': 'Почитать книгу',
     everyDay: 'каждый день', weekdays: 'будни', weekend: 'выходные', noDays: 'дни не выбраны',
     tasksN: { one: 'дело', few: 'дела', many: 'дел', other: 'дела' },
     edit: 'Изменить', noRoutines: 'Пока нет распорядков. Добавьте свой или возьмите шаблон.',
@@ -385,13 +462,16 @@ function tzOffset(z) {
 function tzLabel(z) { const o = tzOffset(z); return `${z.replace(/_/g, ' ')}${o ? ` (${o === 'UTC' ? 'UTC+0' : o})` : ''}`; }
 
 /* ---------- шаблони ---------- */
-const ICONS = ['🛏️','🚿','🦷','🪥','👕','🧦','🧥','👟','🥣','🍲','🍽️','🍎','💧','💊','🎒','🚌','🚶','📚','✏️','📖','🎹','🎨','🧩','⚽','🤸','🐶','🌱','🧸','🧹','🗑️','🛁','🩳','😴','📵','🎮','📺','🛋️','⏰','🧘','📞'];
+const ICONS = ['🛏️','🚿','🦷','🪥','👕','🧦','🧥','👟','🥣','🍲','🍽️','🍎','💧','💊','🎒','🚌','🚶','📚','✏️','📖','🎹','🎨','🧩','⚽','🤸','🐶','🌱','🧸','🧹','🗑️','🛁','🩳','😴','📵','🎮','📺','🛋️','⏰','🧘','📞','🧽','🧺','👗'];
 const DOW_ORDER = [1, 2, 3, 4, 5, 6, 0];
 const TEMPLATES = [
   { tk: 'morning', start: '07:00', days: [1,2,3,4,5], tasks: [['🛏️','bed',3],['🚿','wash',3],['🦷','teeth',3],['👕','dress',5],['🥣','breakfast',15],['🎒','backpack',5],['👟','shoes',3]] },
   { tk: 'after', start: '14:00', days: [1,2,3,4,5], tasks: [['🍲','lunch',20],['🛋️','rest',30],['📚','homework',45],['🧸','tidy',10]] },
   { tk: 'evening', start: '20:30', days: [0,1,2,3,4,5,6], tasks: [['🧸','toys',10],['🛁','shower',10],['🦷','teeth',3],['🩳','pajamas',3],['📖','book',15],['😴','sleep',1]] },
   { tk: 'weekend', start: '09:00', days: [0,6], tasks: [['🛏️','bed2',3],['🦷','teeth',3],['👕','dress',5],['🥣','breakfast',20]] },
+  { tk: 'study', start: '16:00', days: [1,2,3,4,5], tasks: [['📚','homework',45],['📖','read',20],['🎒','bag2',5]] },
+  { tk: 'room', start: '10:00', days: [6], tasks: [['🛏️','makebed',3],['🧸','toys',10],['👗','wardrobe',10],['✏️','desk',10]] },
+  { tk: 'chores', start: '18:30', days: [0,1,2,3,4,5,6], tasks: [['🍽️','table',5],['🧽','dishes',10],['🧹','vacuum',10],['🧺','things',5]] },
 ];
 // Назва розпорядку/справи: стандартні перекладаються, змінені вручну — як написано
 const rname = r => r.tk ? T('t.' + r.tk) : r.name;
@@ -547,6 +627,7 @@ function autoRoutine() {
   return best;
 }
 function startRun(r) {
+  motOpen = false;
   state.run = { rid: r.id, date: dayKey(), s0: Date.now(), idx: 0, t0: Date.now(), alerted: false };
   state.undo = []; // кроки для «↩️ Назад» — лише в межах цього розпорядку
   save();
@@ -615,6 +696,7 @@ function renderChild() {
   document.title = T('appName');
   if (state.finished && state.finished.date !== dayKey()) { state.finished = null; save(); }
   const run = validRun(), r = run && routine(run.rid), h = hist(run ? run.date : undefined); // після півночі зірки — у день початку
+  motInit();
   let body;
   if (state.finished) {
     const f = state.finished;
@@ -651,7 +733,10 @@ function renderChild() {
           <span>${x.tasks[0].icon}</span><b>${esc(rname(x))}</b><small>${h.done[x.id] ? esc(T('doneMark')) : x.start}</small>
         </button>${h.done[x.id] ? `<button class="r-reset" onclick="A.undone('${x.id}')" aria-label="${esc(T('undoneAria'))}" title="${esc(T('undoneAria'))}">↺</button>` : ''}</div>`).join('')}</div>
         <div class="hint">${esc(T('startEarly'))}</div>`
-      : `<p class="hint">${esc(T('noRoutinesChild'))}</p>`}`;
+      : `<p class="hint">${esc(T('noRoutinesChild'))}</p>`}
+      <button class="btn mot-btn" onclick="A.motOpen()">${esc(T('motBtn'))} · ⭐ ${motBalance()}</button>
+      <p class="parent-hint">${esc(T('parentHint'))}</p>`;
+    if (motOpen) body = `<h1>${esc(T('motTitle'))}</h1>${motHTML(false)}<button class="btn mot-btn" onclick="A.motClose()">${esc(T('close'))}</button>`;
   }
   app.innerHTML = `<header class="top"><div class="who">${r ? esc(rname(r)) : esc(T('appName'))}</div>
     <div class="clock" id="clock" title="${esc(T('clockTitle'))}">${clockNow()}</div>
@@ -714,6 +799,95 @@ function confirmBox(text, okLabel, fn) {
   $('#okBtn').onclick = () => { closeModal(); fn(); };
 }
 
+/* ---------- мотиватор: бали за тиждень (як паперовий «органайзер-мотиватор») ---------- */
+const MOT_TPL = [
+  ['morning', '🌅', 1, '#34b26a', ['wash', 'teeth', 'comb', 'dress']],
+  ['school', '📚', 2, '#3b82f6', ['grade', 'bag', 'homework', 'read']],
+  ['extra', '🎨', 3, '#e5484d', ['club']],
+  ['room', '🧸', 2, '#8e6bd8', ['bed', 'toys', 'wardrobe', 'desk']],
+  ['chores', '🧹', 2, '#f0932b', ['table', 'dishes', 'vacuum', 'things']],
+  ['evening', '🌙', 1, '#d46aa8', ['wash', 'teeth', 'fold', 'clothes']],
+];
+const MOT_COLORS = MOT_TPL.map(g => g[3]);
+const motGroups = () => MOT_TPL.map(([gk, icon, pts, color, items]) => ({ id: uid(), gk, name: '', icon, pts, color,
+  items: items.map(ik => ({ id: uid(), ik, name: '' })) }));
+function motInit() {
+  if (!state.mot) state.mot = { groups: motGroups(), weeks: {}, base: 0, goal: '', longGoal: '' };
+  // старі тижні (понад пів року) згортаємо в «base», щоб залишок не губився
+  const ks = Object.keys(state.mot.weeks).sort(), cut = weekKey(-26);
+  for (const k of ks) if (k < cut) { state.mot.base += motEarned(k) - (state.mot.weeks[k].spent || 0); delete state.mot.weeks[k]; }
+}
+const gname = g => g.gk ? T('mg.' + g.gk) : g.name;
+const iname = i => i.ik ? T('mi.' + i.ik) : i.name;
+// Понеділок тижня (off: 0 — поточний, -1 — минулий…) у часовому поясі з налаштувань
+function weekKey(off = 0) { const back = (zp().dow + 6) % 7; return dayKey(Date.now() + (off * 7 - back) * 864e5); }
+const motToday = () => (zp().dow + 6) % 7;
+function motW(k) { const w = state.mot.weeks; return w[k] || (w[k] = { c: {}, spent: 0 }); }
+// у відмітці зберігаємо бали на момент відмітки — зміна шаблону не переписує минуле
+function motEarned(k) { const w = state.mot.weeks[k]; let s = 0; if (w) for (const v of Object.values(w.c)) s += +v || 0; return s; }
+function motCarryIn(k) { let s = state.mot.base || 0; for (const kk of Object.keys(state.mot.weeks)) if (kk < k) s += motEarned(kk) - (state.mot.weeks[kk].spent || 0); return s; }
+function motBalance() { const k = weekKey(); return motCarryIn(k) + motEarned(k) - ((state.mot.weeks[k] || {}).spent || 0); }
+let motOpen = false, motOff = 0, motEdit = false;
+const LOC = { uk: 'uk-UA', en: 'en-GB', ru: 'ru-RU' };
+function weekLabel(k) {
+  const [y, m, d] = k.split('-').map(Number), a = new Date(Date.UTC(y, m - 1, d, 12)), b = new Date(a.getTime() + 6 * 864e5);
+  try { const f = new Intl.DateTimeFormat(LOC[lang], { day: 'numeric', month: 'short', timeZone: 'UTC' }); return `${f.format(a)} – ${f.format(b)}`; }
+  catch (e) { return k; }
+}
+function motHTML(parent) {
+  motInit();
+  if (parent && motEdit) return motEditHTML();
+  const k = weekKey(motOff), w = state.mot.weeks[k] || { c: {}, spent: 0 }, cur = motOff === 0, ti = motToday();
+  const pts = n => `${n} ${plural(n, 'ptsN')}`;
+  const head = `<div class="mg-row mg-head"><span></span>${DOW_ORDER.map((n, i) => `<span class="${cur && i === ti ? 'today' : ''}">${esc(T('dow')[n])}</span>`).join('')}<span>Σ</span></div>`;
+  const rows = state.mot.groups.map(g => `<div class="mg-group" style="--gc:${g.color}"><span>${g.icon} ${esc(gname(g))}</span><em>${esc(pts(g.pts))}</em></div>` +
+    g.items.map(it => {
+      let sum = 0;
+      const cells = [0, 1, 2, 3, 4, 5, 6].map(i => {
+        const v = w.c[it.id + ':' + i]; if (v) sum += +v;
+        const can = parent || (cur && i === ti);
+        return `<button class="mc ${v ? 'on' : ''} ${cur && i === ti ? 'today' : ''}" ${can ? `onclick="A.motTick('${it.id}',${i})"` : 'disabled'} aria-pressed="${!!v}" aria-label="${esc(iname(it))} · ${esc(T('dow')[DOW_ORDER[i]])}">${v ? '✓' : ''}</button>`;
+      }).join('');
+      return `<div class="mg-row"><span class="mi">${esc(iname(it))}</span>${cells}<span class="mt">${sum || ''}</span></div>`;
+    }).join('')).join('');
+  const inn = motCarryIn(k), earned = motEarned(k), spent = w.spent || 0;
+  return `<div class="mot">
+    <div class="mot-week"><button class="btn-sm" onclick="A.motWeek(-1)" aria-label="◀">◀</button><b>${esc(weekLabel(k))}</b>
+      <button class="btn-sm" onclick="A.motWeek(1)" ${cur ? 'disabled' : ''} aria-label="▶">▶</button></div>
+    <p class="small muted">${esc(T(parent ? 'motHintP' : 'motHint'))}</p>
+    <div class="mot-grid">${head}${rows}</div>
+    <div class="card mot-sum">
+      <div class="row"><span>${esc(T('earned'))}</span><b>${earned}</b></div>
+      ${inn ? `<div class="row"><span>${esc(T('fromLast'))}</span><b>${inn}</b></div>` : ''}
+      <div class="row"><span>${esc(T('spentL'))}</span>${parent
+        ? `<span class="spend"><button onclick="A.motSpent(-1)" aria-label="−">−</button><b>${spent}</b><button onclick="A.motSpent(1)" aria-label="+">+</button></span>`
+        : `<b>${spent}</b>`}</div>
+      <div class="row"><span>${esc(T('carry'))}</span><b>⭐ ${inn + earned - spent}</b></div>
+    </div>
+    <div class="card mot-goals">
+      <label>${esc(T('saveFor'))}<input type="text" maxlength="80" value="${esc(state.mot.goal)}" oninput="A.motGoal('goal',this.value)"></label>
+      <label>${esc(T('longGoal'))}<input type="text" maxlength="80" value="${esc(state.mot.longGoal)}" oninput="A.motGoal('longGoal',this.value)"></label>
+    </div>
+    ${parent ? `<button class="btn" onclick="A.motEditT()">${esc(T('editGroups'))}</button>` : ''}
+  </div>`;
+}
+function motEditHTML() {
+  return `<div class="mot mot-edit">${state.mot.groups.map(g => `<div class="card" style="--gc:${g.color}">
+      <div class="g-top">
+        <label>${esc(T('iconLabel'))}<input type="text" maxlength="4" value="${esc(g.icon)}" oninput="A.mg('${g.id}','icon',this.value)"></label>
+        <label>${esc(T('groupName'))}<input type="text" maxlength="40" value="${esc(gname(g))}" oninput="A.mg('${g.id}','name',this.value)"></label>
+        <label>${esc(T('ptsLabel'))}<input type="number" min="0" max="20" inputmode="numeric" value="${g.pts}" onchange="A.mg('${g.id}','pts',this.value)"></label>
+      </div>
+      ${g.items.map(it => `<div class="item-row"><input type="text" maxlength="50" value="${esc(iname(it))}" oninput="A.mi('${g.id}','${it.id}',this.value)">
+        <button class="btn-sm danger" onclick="A.miDel('${g.id}','${it.id}')" aria-label="${esc(T('del'))}">✕</button></div>`).join('')}
+      <div class="row" style="margin-top:8px"><button class="btn-sm" onclick="A.miAdd('${g.id}')">${esc(T('addItem'))}</button>
+        <span class="grow"></span><button class="btn-sm danger" onclick="A.mgDel('${g.id}')">${esc(T('delGroup'))}</button></div>
+    </div>`).join('')}
+    <div class="row"><button class="btn" onclick="A.mgAdd()">${esc(T('addGroup'))}</button><button class="btn" onclick="A.motTpl()">${esc(T('resetTpl'))}</button></div>
+    <button class="btn primary" style="margin-top:10px;width:100%" onclick="A.motEditT()">${esc(T('editDone'))}</button>
+  </div>`;
+}
+
 /* ---------- режим дорослого ---------- */
 function daysLabel(d) {
   const s = [...d].sort().join();
@@ -729,10 +903,11 @@ function renderParent() {
   let content;
   if (draft) content = editorHTML();
   else if (pTab === 'routines') content = routinesHTML();
+  else if (pTab === 'mot') content = motHTML(true);
   else if (pTab === 'stats') content = statsHTML();
   else if (pTab === 'reward') content = rewardTabHTML();
   else content = settingsHTML();
-  const tabs = [['routines','tabRoutines'],['stats','tabStats'],['reward','tabReward'],['settings','tabSettings']];
+  const tabs = [['routines','tabRoutines'],['mot','tabMot'],['stats','tabStats'],['reward','tabReward'],['settings','tabSettings']];
   app.innerHTML = `<header class="top"><div class="who">${esc(T('parentMode'))}</div>
       <button class="btn-sm primary" onclick="A.exitParent()">${esc(T('toChild'))}</button></header>
     ${draft ? '' : `<nav class="tabs">${tabs.map(([k, l]) => `<button class="${pTab === k ? 'on' : ''}" onclick="A.tab('${k}')">${esc(T(l))}</button>`).join('')}</nav>`}
@@ -892,6 +1067,44 @@ const A = {
       delete hist().done[id]; state.finished = null; unlockAudio(); startRun(r); renderChild();
     });
   },
+  motOpen() { motOpen = true; motOff = 0; renderChild(); window.scrollTo(0, 0); },
+  motClose() { motOpen = false; renderChild(); window.scrollTo(0, 0); },
+  motWeek(d) { motOff = Math.min(0, motOff + d); view === 'parent' ? renderParent() : renderChild(); },
+  motTick(id, i) {
+    const g = state.mot.groups.find(x => x.items.some(it => it.id === id)); if (!g) return;
+    const w = motW(weekKey(motOff)), key = id + ':' + i;
+    if (w.c[key]) delete w.c[key]; else { w.c[key] = g.pts || 0; try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} }
+    save(); view === 'parent' ? renderParent() : renderChild();
+  },
+  motSpent(d) {
+    const k = weekKey(motOff), w = motW(k), max = Math.max(0, motCarryIn(k) + motEarned(k));
+    w.spent = Math.max(0, Math.min(max, (w.spent || 0) + d)); save(); renderParent();
+  },
+  motGoal(f, v) { state.mot[f] = String(v).slice(0, 80); save(); },
+  motEditT() { motEdit = !motEdit; renderParent(); window.scrollTo(0, 0); },
+  mg(gid, f, v) {
+    const g = state.mot.groups.find(x => x.id === gid); if (!g) return;
+    if (f === 'name') { g.gk = ''; g.name = String(v).slice(0, 40); }
+    else if (f === 'icon') { if (String(v).trim()) g.icon = String(v).trim().slice(0, 4); }
+    else if (f === 'pts') { g.pts = Math.max(0, Math.min(20, parseInt(v, 10) || 0)); }
+    save();
+  },
+  mi(gid, iid, v) {
+    const g = state.mot.groups.find(x => x.id === gid), it = g && g.items.find(x => x.id === iid); if (!it) return;
+    it.ik = ''; it.name = String(v).slice(0, 50); save();
+  },
+  miAdd(gid) { const g = state.mot.groups.find(x => x.id === gid); if (!g) return; g.items.push({ id: uid(), ik: '', name: T('newItem') }); save(); renderParent(); },
+  miDel(gid, iid) { const g = state.mot.groups.find(x => x.id === gid); if (!g) return; g.items = g.items.filter(x => x.id !== iid); save(); renderParent(); },
+  mgAdd() {
+    const n = state.mot.groups.length;
+    state.mot.groups.push({ id: uid(), gk: '', name: T('newGroup'), icon: '⭐', pts: 1, color: MOT_COLORS[n % MOT_COLORS.length], items: [{ id: uid(), ik: '', name: T('newItem') }] });
+    save(); renderParent();
+  },
+  mgDel(gid) {
+    const g = state.mot.groups.find(x => x.id === gid); if (!g) return;
+    confirmBox(esc(T('delGroupQ', { name: gname(g) })), T('del'), () => { state.mot.groups = state.mot.groups.filter(x => x.id !== gid); save(); renderParent(); });
+  },
+  motTpl() { confirmBox(esc(T('resetTplQ')), T('resetTpl'), () => { state.mot.groups = motGroups(); save(); renderParent(); }); },
   pause() {
     const run = validRun(); if (!run || run.paused) return;
     run.paused = Date.now(); save(); renderChild();
